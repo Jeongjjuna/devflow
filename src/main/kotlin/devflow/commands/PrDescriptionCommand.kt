@@ -10,6 +10,6 @@ import picocli.CommandLine.*
 class PrDescriptionCommand : Runnable {
 
     override fun run() {
-        println("Generating PR description...")
+        println("[실행완료] Generating PR description...")
     }
 }

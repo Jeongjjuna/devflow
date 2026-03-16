@@ -13,6 +13,15 @@ class JiraSyncCommand : Runnable {
     lateinit var branch: String
 
     override fun run() {
-        println("Running jira-sync for branch: $branch")
+        println("""
+  _____  _____  _____   ___       _______  ____  _   _  _____
+ |  __ \|_   _||  __ \ / _ \     / ____\ \/ /  \| | / // ____|
+ | |__) | | |  | |__) | |_| |   | (___  \  /| . ` || |
+ |  _  /  | |  |  _  /|  _  |    \___ \  || |\ || |
+ | | \ \ _| |_ | | \ \| | | |    ____) | || | \  || |____
+ |_|  \_\|_____||_|  \_|_| |_|   |_____/ /_/|_|  \_| \_____|
+        """.trimIndent())
+        println()
+        println("branch : $branch")
     }
 }

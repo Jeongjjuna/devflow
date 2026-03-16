@@ -1,6 +1,3 @@
 #!/bin/bash
-JAVA=${JAVA_HOME:-}/bin/java
-if ! "$JAVA" -version &>/dev/null 2>&1; then
-    JAVA=java
-fi
+JAVA=$(/usr/libexec/java_home -v 21)/bin/java
 "$JAVA" -jar /usr/local/lib/devflow/devflow.jar "$@"
