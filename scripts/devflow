@@ -1,0 +1,6 @@
+#!/bin/bash
+JAVA=${JAVA_HOME:-}/bin/java
+if ! "$JAVA" -version &>/dev/null 2>&1; then
+    JAVA=java
+fi
+"$JAVA" -jar /usr/local/lib/devflow/devflow.jar "$@"
