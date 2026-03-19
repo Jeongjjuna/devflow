@@ -9,6 +9,7 @@ import picocli.CommandLine.*
     version = ["devflow 1.0"],
     description = ["Developer Workflow Automation CLI"],
     subcommands = [
+        InstallCommand::class,
         JiraSyncCommand::class,
         PrDescriptionCommand::class,
         ReleaseNoteCommand::class,
