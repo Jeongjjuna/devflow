@@ -86,4 +86,68 @@ class JiraClientTest {
         val body = client.buildAdfBody("say \"hi\"")
         assertTrue(body.contains("say \\\"hi\\\""))
     }
+
+    // --- parseToAdfNodes ---
+
+    @Test
+    fun `섹션 헤더가 heading 노드로 변환됨`() {
+        val nodes = client.parseToAdfNodes("[문제]")
+        assertEquals(1, nodes.size)
+        assertEquals(
+            """{"type":"heading","attrs":{"level":3},"content":[{"type":"text","text":"문제"}]}""",
+            nodes[0]
+        )
+    }
+
+    @Test
+    fun `bullet 항목이 bulletList 노드로 변환됨`() {
+        val nodes = client.parseToAdfNodes("- 항목1\n- 항목2")
+        assertEquals(1, nodes.size)
+        assertEquals(
+            """{"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"항목1"}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"항목2"}]}]}]}""",
+            nodes[0]
+        )
+    }
+
+    @Test
+    fun `일반 텍스트가 paragraph 노드로 변환됨`() {
+        val nodes = client.parseToAdfNodes("일반 설명입니다")
+        assertEquals(1, nodes.size)
+        assertEquals(
+            """{"type":"paragraph","content":[{"type":"text","text":"일반 설명입니다"}]}""",
+            nodes[0]
+        )
+    }
+
+    @Test
+    fun `빈 줄은 노드로 변환되지 않음`() {
+        val nodes = client.parseToAdfNodes("\n\n")
+        assertEquals(0, nodes.size)
+    }
+
+    @Test
+    fun `템플릿 전체가 올바른 ADF 노드 순서로 변환됨`() {
+        val template = """
+            [문제]
+            기존 기능에 버그가 있었음
+
+            [작업 내역]
+            - 버그 수정
+            - 테스트 추가
+
+            [완료 기준]
+            - 테스트 통과
+        """.trimIndent()
+        val nodes = client.parseToAdfNodes(template)
+        assertEquals(6, nodes.size)
+        assertTrue(nodes[0].contains("\"heading\""))
+        assertTrue(nodes[0].contains("문제"))
+        assertTrue(nodes[1].contains("\"paragraph\""))
+        assertTrue(nodes[2].contains("\"heading\""))
+        assertTrue(nodes[2].contains("작업 내역"))
+        assertTrue(nodes[3].contains("\"bulletList\""))
+        assertTrue(nodes[4].contains("\"heading\""))
+        assertTrue(nodes[4].contains("완료 기준"))
+        assertTrue(nodes[5].contains("\"bulletList\""))
+    }
 }

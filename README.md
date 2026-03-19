@@ -91,6 +91,37 @@ Done: description updated for PAY-123
 | `hotfix/ABC-7-fix-login` | `ABC-7` |
 | `main`, `develop` | 오류 (이슈 키 없음) |
 
+### branch-diff
+
+현재 브랜치와 base 브랜치 사이의 변경사항을 출력합니다.
+
+```bash
+# main 기준 (기본값)
+devflow branch-diff
+
+# 다른 브랜치 기준
+devflow branch-diff --base develop
+```
+
+**출력 예시:**
+
+```
+=== Branch ===
+feature/PAY-123-payment-refactor
+
+=== Commits ===
+a1b2c3d feat: 결제 모듈 리팩토링
+d4e5f6g fix: 예외 처리 추가
+
+=== Changed Files ===
+M  src/main/kotlin/payment/PaymentService.kt
+A  src/main/kotlin/payment/PaymentException.kt
+
+=== Diff ===
+diff --git a/src/main/kotlin/payment/PaymentService.kt b/...
+...
+```
+
 ---
 
 ## 에러 처리

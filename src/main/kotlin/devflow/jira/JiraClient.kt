@@ -45,8 +45,42 @@ class JiraClient(private val config: JiraConfig) {
     }
 
     internal fun buildAdfBody(text: String): String {
-        val escaped = escapeJson(text)
-        return """{"fields":{"description":{"version":1,"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"$escaped"}]}]}}}"""
+        val nodes = parseToAdfNodes(text)
+        val contentJson = nodes.joinToString(",")
+        return """{"fields":{"description":{"version":1,"type":"doc","content":[$contentJson]}}}"""
+    }
+
+    internal fun parseToAdfNodes(text: String): List<String> {
+        val lines = text.lines()
+        val nodes = mutableListOf<String>()
+        var i = 0
+
+        while (i < lines.size) {
+            val line = lines[i]
+            when {
+                line.isBlank() -> i++
+                line.matches(Regex("""^\[.+]$""")) -> {
+                    val heading = line.removeSurrounding("[", "]")
+                    nodes.add("""{"type":"heading","attrs":{"level":3},"content":[{"type":"text","text":"${escapeJson(heading)}"}]}""")
+                    i++
+                }
+                line.startsWith("- ") -> {
+                    val items = mutableListOf<String>()
+                    while (i < lines.size && lines[i].startsWith("- ")) {
+                        val itemText = lines[i].removePrefix("- ")
+                        items.add("""{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"${escapeJson(itemText)}"}]}]}""")
+                        i++
+                    }
+                    nodes.add("""{"type":"bulletList","content":[${items.joinToString(",")}]}""")
+                }
+                else -> {
+                    nodes.add("""{"type":"paragraph","content":[{"type":"text","text":"${escapeJson(line)}"}]}""")
+                    i++
+                }
+            }
+        }
+
+        return nodes
     }
 
     internal fun escapeJson(text: String): String = buildString {

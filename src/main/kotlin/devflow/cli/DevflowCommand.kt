@@ -13,7 +13,8 @@ import picocli.CommandLine.*
         JiraSyncCommand::class,
         PrDescriptionCommand::class,
         ReleaseNoteCommand::class,
-        CommitSummaryCommand::class
+        CommitSummaryCommand::class,
+        BranchDiffCommand::class
     ]
 )
 class DevflowCommand : Runnable {
