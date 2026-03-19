@@ -18,13 +18,35 @@ Git + Jira workflow 자동화 CLI
 
 ### 2. 설치 실행
 
+#### macOS
+
 ```bash
 sudo java -jar devflow-all.jar install
 ```
 
-이 명령어가 하는 일:
-- `devflow-all.jar` → `/usr/local/lib/devflow/devflow.jar` 복사
-- `/usr/local/bin/devflow` 실행 스크립트 생성
+설치 결과:
+- JAR: `/usr/local/lib/devflow/devflow.jar`
+- 실행 스크립트: `/usr/local/bin/devflow`
+
+#### Windows
+
+관리자 권한 없이 실행 가능합니다.
+
+```cmd
+java -jar devflow-all.jar install
+```
+
+설치 결과:
+- JAR: `%APPDATA%\devflow\devflow.jar`
+- 실행 스크립트: `%APPDATA%\devflow\devflow.cmd`
+
+설치 후 `devflow` 명령어를 어디서든 실행하려면 PATH에 추가해야 합니다:
+
+1. `시스템 속성` > `환경 변수` 열기
+2. 사용자 변수의 `Path` 선택 후 `편집`
+3. `%APPDATA%\devflow` 추가
+
+> PATH 추가 후 터미널을 새로 열어야 적용됩니다.
 
 ### 3. 확인
 
@@ -37,7 +59,10 @@ devflow --help
 ## 환경변수 설정
 
 `jira-sync` 커맨드 사용 전 아래 환경변수를 설정해야 합니다.
-`~/.zshrc` 또는 `~/.bashrc`에 추가하는 것을 권장합니다.
+
+#### macOS
+
+`~/.zshrc` 또는 `~/.bashrc`에 추가:
 
 ```bash
 export JIRA_BASE_URL="https://yourcompany.atlassian.net"
@@ -45,13 +70,25 @@ export JIRA_EMAIL="your@email.com"
 export JIRA_API_TOKEN="your-api-token"
 ```
 
-> **API 토큰 발급**: Jira → 계정 설정 → 보안 → API 토큰 관리
-
 설정 후 반영:
 
 ```bash
 source ~/.zshrc
 ```
+
+#### Windows
+
+시스템 속성 > 환경 변수에서 사용자 변수로 추가하거나, PowerShell에서 설정:
+
+```powershell
+[System.Environment]::SetEnvironmentVariable("JIRA_BASE_URL", "https://yourcompany.atlassian.net", "User")
+[System.Environment]::SetEnvironmentVariable("JIRA_EMAIL", "your@email.com", "User")
+[System.Environment]::SetEnvironmentVariable("JIRA_API_TOKEN", "your-api-token", "User")
+```
+
+> 설정 후 터미널을 새로 열어야 적용됩니다.
+
+> **API 토큰 발급**: Jira → 계정 설정 → 보안 → API 토큰 관리
 
 ---
 
@@ -152,8 +189,18 @@ java -jar build/libs/devflow-all.jar jira-sync "작업 내용"
 
 ## Java 버전 설정
 
+#### macOS
+
 `~/.zshrc`에 추가:
 
 ```bash
 export JAVA_HOME=$(/usr/libexec/java_home -v 21)
+```
+
+#### Windows
+
+시스템 속성 > 환경 변수에서 `JAVA_HOME` 사용자 변수 추가:
+
+```
+JAVA_HOME=C:\Program Files\Java\jdk-21
 ```
